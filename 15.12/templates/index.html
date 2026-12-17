@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Регистрация в IT-клубе</h1>
+<form method="POST">
+  <label>Имя:</label>
+  <input type="text" name="username" required>
+
+  <label>Возраст:</label>
+  <input type="number" name="age" required>
+
+  <label>Направление:</label>
+  <select name="direction">
+    {% for d in directions %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+  </select>
+
+  <label>Цель:</label>
+  <textarea name="goal" required></textarea>
+
+  <button type="submit">Отправить</button>
+</form>
+<p><a href="/applications">Список заявок</a></p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Редактирование заявки</h1>
+<form method="POST">
+  <label>Имя:</label>
+  <input type="text" name="username" value="{{ application['name'] }}" required>
+
+  <label>Возраст:</label>
+  <input type="number" name="age" value="{{ application['age'] }}" required>
+
+  <label>Направление:</label>
+  <select name="direction">
+    {% for d in directions %}
+      <option value="{{ d }}" {% if application['direction'] == d %}selected{% endif %}>{{ d }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Цель:</label>
+  <textarea name="goal" required>{{ application['goal'] }}</textarea>
+
+  <button type="submit">Сохранить изменения</button>
+</form>
+<p><a href="/applications">Отмена</a></p>
+{% endblock %}

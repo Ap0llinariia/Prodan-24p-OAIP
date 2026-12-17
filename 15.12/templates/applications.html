@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Заявки</h1>
+{% for item in applications %}
+  <div class="item">
+    <b>{{ item['name'] }}</b>, {{ item['age'] }} лет — {{ item['direction'] }}<br>
+    {{ item['goal'] }}<br>
+    <a href="/edit/{{ item['id'] }}">Редактировать</a>
+    <form class="inline" method="POST" action="/delete/{{ item['id'] }}">
+      <button type="submit">Удалить</button>
+    </form>
+  </div>
+{% else %}
+  <p>Заявок пока нет.</p>
+{% endfor %}
+<p><a href="/">Добавить заявку</a></p>
+{% endblock %}

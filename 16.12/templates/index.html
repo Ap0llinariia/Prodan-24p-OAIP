@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новая заявка</title>
+</head>
+<body>
+    <h1>Новая заявка</h1>
+    <form method="POST">
+        <p><label>Имя: <input name="name" value="" required></label></p>
+        <p><label>Возраст: <input type="number" name="age" min="1" value="" required></label></p>
+        <p><label>Направление:
+            <select name="direction">
+                <option>Python</option>
+                <option>Web-разработка</option>
+                <option>Тестирование</option>
+            </select></label></p>
+        <p><label>Цель: <input name="goal" value="" required></label></p>
+        <button type="submit">Сохранить</button>
+    </form>
+    <a href="/applications">К списку заявок</a>
+</body>
+</html>

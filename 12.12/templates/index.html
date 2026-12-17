@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация в IT-клуб</title>
+</head>
+<body>
+    <h1>Регистрация участников IT-клуба</h1>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/result" method="post">
+        <p><label>Имя: <input type="text" name="name" required></label></p>
+        <p><label>Возраст: <input type="number" name="age" min="7" max="100" required></label></p>
+        <p>
+            <label>Направление:
+                <select name="direction" required>
+                    <option value="Программирование">Программирование</option>
+                    <option value="Веб-разработка">Веб-разработка</option>
+                    <option value="Робототехника">Робототехника</option>
+                    <option value="Дизайн">Дизайн</option>
+                </select>
+            </label>
+        </p>
+        <p><label>Цель:<br><textarea name="goal" rows="4" cols="40" required></textarea></label></p>
+        <button type="submit">Отправить заявку</button>
+    </form>
+
+    <p><a href="/applications">Все заявки</a></p>
+</body>
+</html>

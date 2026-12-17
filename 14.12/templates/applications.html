@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список заявок</title>
+</head>
+<body>
+    <h1>Список заявок</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <p>Всего заявок: {{ total }}</p>
+
+    {% if applications %}
+        {% for item in applications %}
+            <div>
+                <p>
+                    <strong>{{ item['name'] }}</strong>, {{ item['age'] }} лет<br>
+                    Направление: {{ item['direction'] }}<br>
+                    Цель: {{ item['goal'] }}
+                </p>
+                <form action="/delete/{{ item['id'] }}" method="POST"
+                      onsubmit="return confirm('Удалить эту заявку?');">
+                    <button type="submit">Удалить заявку</button>
+                </form>
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>Заявок пока нет. Вы можете добавить первую заявку.</p>
+    {% endif %}
+
+    <p><a href="/">Добавить заявку</a></p>
+</body>
+</html>

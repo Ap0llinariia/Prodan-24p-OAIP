@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все заявки</title>
+</head>
+<body>
+    <h1>Все заявки</h1>
+    <p>Всего заявок: {{ total }}</p>
+    {% if average_age is not none %}
+    <p>Средний возраст: {{ average_age }}</p>
+    {% endif %}
+
+    {% for item in applications %}
+    <hr>
+    <h3>Заявка №{{ item["id"] }} — {{ item["name"] }}</h3>
+    <p>Возраст: {{ item["age"] }}</p>
+    <p>Направление: {{ item["direction"] }}</p>
+    <p>Цель: {{ item["goal"] }}</p>
+    {% else %}
+    <p>Пока заявок нет.</p>
+    {% endfor %}
+
+    <a href="/">Вернуться к форме</a>
+</body>
+</html>

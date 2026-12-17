@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявки</title>
+</head>
+<body>
+    <h1>Заявки в IT-клуб</h1>
+    <a href="/">Добавить заявку</a>
+
+    <form action="/applications" method="GET">
+        <label>Имя участника:</label>
+        <input type="text" name="search" value="{{ search }}">
+
+        <label>Направление:</label>
+        <select name="direction">
+            <option value="">Все направления</option>
+            <option value="Python" {% if direction == "Python" %}selected{% endif %}>Python</option>
+            <option value="Web-разработка" {% if direction == "Web-разработка" %}selected{% endif %}>Web-разработка</option>
+            <option value="Тестирование" {% if direction == "Тестирование" %}selected{% endif %}>Тестирование</option>
+        </select>
+
+        <label>Возраст:</label>
+        <select name="age_filter">
+            <option value="">Любой</option>
+            <option value="minor" {% if age_filter == "minor" %}selected{% endif %}>Младше 18 лет</option>
+            <option value="adult" {% if age_filter == "adult" %}selected{% endif %}>18 лет и старше</option>
+        </select>
+
+        <label>Сортировка:</label>
+        <select name="sort">
+            <option value="new" {% if sort != "old" %}selected{% endif %}>Сначала новые</option>
+            <option value="old" {% if sort == "old" %}selected{% endif %}>Сначала старые</option>
+        </select>
+
+        <button type="submit">Найти</button>
+        <a href="/applications">Сбросить фильтры</a>
+    </form>
+
+    <form action="/applications" method="GET">
+        <button type="submit">Показать все</button>
+    </form>
+
+    <p>
+        Текущие параметры:
+        имя — {{ search or "любое" }};
+        направление — {{ direction or "все" }};
+        возраст — {% if age_filter == "minor" %}младше 18{% elif age_filter == "adult" %}18 и старше{% else %}любой{% endif %};
+        сортировка — {{ "сначала старые" if sort == "old" else "сначала новые" }}.
+    </p>
+
+    <p>Найдено заявок: {{ total }}</p>
+
+    {% if applications %}
+        {% for item in applications %}
+            <hr>
+            <h3>{{ item["name"] }}</h3>
+            <p>Возраст: {{ item["age"] }}</p>
+            <p>Направление: {{ item["direction"] }}</p>
+            <p>Цель: {{ item["goal"] }}</p>
+            <a href="/edit/{{ item['id'] }}">Редактировать</a>
+            <form action="/delete/{{ item['id'] }}" method="POST">
+                <button type="submit">Удалить</button>
+            </form>
+        {% endfor %}
+    {% else %}
+        <p>По заданным параметрам заявки не найдены.</p>
+    {% endif %}
+</body>
+</html>

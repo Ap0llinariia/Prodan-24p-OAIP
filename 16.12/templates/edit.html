@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование заявки</title>
+</head>
+<body>
+    <h1>Редактирование заявки</h1>
+    <form method="POST">
+        <p><label>Имя: <input name="name" value="{{ item['name'] }}" required></label></p>
+        <p><label>Возраст: <input type="number" name="age" min="1" value="{{ item['age'] }}" required></label></p>
+        <p><label>Направление:
+            <select name="direction">
+                <option {% if item['direction'] == 'Python' %}selected{% endif %}>Python</option>
+                <option {% if item['direction'] == 'Web-разработка' %}selected{% endif %}>Web-разработка</option>
+                <option {% if item['direction'] == 'Тестирование' %}selected{% endif %}>Тестирование</option>
+            </select></label></p>
+        <p><label>Цель: <input name="goal" value="{{ item['goal'] }}" required></label></p>
+        <button type="submit">Сохранить</button>
+    </form>
+    <a href="/applications">К списку заявок</a>
+</body>
+</html>
